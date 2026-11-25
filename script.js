@@ -1,5 +1,5 @@
 
-//serve para encontrar os elementos do HTML
+//serve para encontrar os elementos do HTML e manipula-los 
 const formulario = document.querySelector("#form-livro");
 const campoTitulo = document.querySelector("#titulo");
 const campoAutor = document.querySelector("#autor");
@@ -61,6 +61,22 @@ function criarLivro(titulo, autor, status) {
 } 
 
 //faltando evento de enviar formulario 
+//evento de enviar o formulario
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault(); // cancela o comportamento de recarregar a tela
+
+  const titulo = campoTitulo.value.trim();
+  const autor = campoAutor.value.trim();
+  const status = campoStatus.value;
+
+  if (!titulo) return; // se o tttulo estiver vazio a função para aqui
+
+  listaLivros.append(criarLivro(titulo, autor, status)); // chama a função pra montar o cartão e adiciona no final
+  formulario.reset();
+  mensagem.textContent = `“${titulo}” foi adicionado à estante.`; // msg de confirmação
+  atualizarLista(); // refaz a filtragem e atualiza o contador
+  campoTitulo.focus(); //  coloca o cursor novamente no campo do título
+});
 
 campoBusca.addEventListener("input", atualizarLista); 
 

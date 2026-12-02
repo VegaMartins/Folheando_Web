@@ -11,6 +11,15 @@ const mensagem = document.querySelector("#mensagem");
 const avisoVazio = document.querySelector("#vazio");
 const botoesFiltro = document.querySelectorAll("[data-filtro]");
 
+//livros estão sendo guardados em uma lista
+let livros = [
+  { titulo: "Nome do Livro", autor: "Autor", status: "lido" },
+  { titulo: "Nome do Livro", autor: "Autor", status: "lido" },
+  { titulo: "Nome do Livro", autor: "Autor", status: "quero-ler" },
+  { titulo: "Nome do Livro", autor: "Autor", status: "lendo" },
+  { titulo: "Nome do Livro", autor: "Autor", status: "quero-ler" }
+];
+
 // variável q registra o filtro atual
 let filtroAtual = "todos";
 //recebe o valor interno do status e devolve o texto que sera mostrado no cartão de livro
@@ -18,6 +27,38 @@ function nomeDoStatus(status) {
   if (status === "lendo") return "Lendo";
   if (status === "lido") return "Lido";
   return "Quero ler";
+}
+
+
+//serve pra criar um novo cartão de livro
+function criarLivro(livro) {
+  const item = document.createElement("li");
+  item.className = "livro";
+  item.dataset.status = livro.status;
+
+  const tituloLivro = document.createElement("h4");
+  tituloLivro.textContent = livro.titulo;
+
+  const autorLivro = document.createElement("p");
+  autorLivro.textContent = `Autor: ${livro.autor || "Autor desconhecido"}`;
+
+  const statusLivro = document.createElement("p");
+  statusLivro.textContent = `Status: ${nomeDoStatus(livro.status)}`;
+
+  item.append(tituloLivro, autorLivro, statusLivro); // append coloca os três elementos dentro do cartão
+  return item; // retorna o cartão de livro
+} 
+
+//aqui a lista visível é limpa e cria novamente um cartão para cada objeto
+function desenharLista() {
+  listaLivros.textContent = "";
+
+  for (const livro of livros) {
+    const cartao = criarLivro(livro);
+    listaLivros.append(cartao);
+  }
+
+  atualizarLista();
 }
 
 function atualizarLista() { // aqui atualiza a lista conforme busca e filtro
@@ -41,40 +82,23 @@ function atualizarLista() { // aqui atualiza a lista conforme busca e filtro
   avisoVazio.hidden = quantidadeVisivel !== 0;
 }
 
-//serve pra criar um novo cartão de livro
-function criarLivro(titulo, autor, status) {
-  const item = document.createElement("li");
-  item.className = "livro";
-  item.dataset.status = status;
 
-  const tituloLivro = document.createElement("h4");
-  tituloLivro.textContent = titulo;
-
-  const autorLivro = document.createElement("p");
-  autorLivro.textContent = `Autor: ${autor || "Autor desconhecido"}`;
-
-  const statusLivro = document.createElement("p");
-  statusLivro.textContent = `Status: ${nomeDoStatus(status)}`;
-
-  item.append(tituloLivro, autorLivro, statusLivro); // append coloca os três elementos dentro do cartão
-  return item; // retorna o cartão de livro
-} 
-
-//faltando evento de enviar formulario 
 //evento de enviar o formulario
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault(); // cancela o comportamento de recarregar a tela
 
   const titulo = campoTitulo.value.trim();
-  const autor = campoAutor.value.trim();
+  const autor = campoAutor.value.trim() || "Autor desconhecido";
   const status = campoStatus.value;
 
   if (!titulo) return; // se o tttulo estiver vazio a função para aqui
 
-  listaLivros.append(criarLivro(titulo, autor, status)); // chama a função pra montar o cartão e adiciona no final
+  const novoLivro = { titulo: titulo, autor: autor, status: status };
+  livros.push(novoLivro);
+  // listaLivros.append(criarLivro(titulo, autor, status));
   formulario.reset();
   mensagem.textContent = `“${titulo}” foi adicionado à estante.`; // msg de confirmação
-  atualizarLista(); // refaz a filtragem e atualiza o contador
+  desenharLista(); // refaz a filtragem e atualiza o contador
   campoTitulo.focus(); //  coloca o cursor novamente no campo do título
 });
 
@@ -94,4 +118,4 @@ botoesFiltro.forEach((botao) => {
   });
 });
 
-atualizarLista();
+desenharLista();

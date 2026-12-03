@@ -1,4 +1,3 @@
-
 //serve para encontrar os elementos do HTML e manipula-los 
 const formulario = document.querySelector("#form-livro");
 const campoTitulo = document.querySelector("#titulo");
@@ -12,7 +11,7 @@ const avisoVazio = document.querySelector("#vazio");
 const botoesFiltro = document.querySelectorAll("[data-filtro]");
 
 //livros estão sendo guardados em uma lista
-let livros = [
+let livrosIniciais = [
   { titulo: "Nome do Livro", autor: "Autor", status: "lido" },
   { titulo: "Nome do Livro", autor: "Autor", status: "lido" },
   { titulo: "Nome do Livro", autor: "Autor", status: "quero-ler" },
@@ -20,6 +19,12 @@ let livros = [
   { titulo: "Nome do Livro", autor: "Autor", status: "quero-ler" }
 ];
 
+const livrosSalvos = localStorage.getItem("folheando-livros");//procura no navegador uma info guardada com a chave
+let livros = livrosSalvos ? JSON.parse(livrosSalvos) : livrosIniciais;
+
+function salvarLivros() {// função q guarda a lista
+  localStorage.setItem("folheando-livros", JSON.stringify(livros));
+}
 // variável q registra o filtro atual
 let filtroAtual = "todos";
 //recebe o valor interno do status e devolve o texto que sera mostrado no cartão de livro
@@ -28,7 +33,6 @@ function nomeDoStatus(status) {
   if (status === "lido") return "Lido";
   return "Quero ler";
 }
-
 
 //serve pra criar um novo cartão de livro
 function criarLivro(livro) {
@@ -100,6 +104,7 @@ formulario.addEventListener("submit", (evento) => {
   mensagem.textContent = `“${titulo}” foi adicionado à estante.`; // msg de confirmação
   desenharLista(); // refaz a filtragem e atualiza o contador
   campoTitulo.focus(); //  coloca o cursor novamente no campo do título
+  salvarLivros();
 });
 
 campoBusca.addEventListener("input", atualizarLista); 
@@ -118,4 +123,4 @@ botoesFiltro.forEach((botao) => {
   });
 });
 
-desenharLista();
+desenharLista(); 

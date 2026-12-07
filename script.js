@@ -44,63 +44,90 @@ function nomeDoStatus(status) {
 }
 
 //serve pra criar um novo cartão de livro
+// Cria um cartão com capa para um objeto livro.
 function criarLivro(livro, indice) {
-  const item = document.createElement("li");
+  const item = document.createElement("article");
   item.className = "livro";
   item.dataset.status = livro.status;
   item.dataset.favorito = String(Boolean(livro.favorito));
 
-  const tituloLivro = document.createElement("h4");
-  tituloLivro.textContent = livro.titulo;
+  const capa = document.createElement("button");
+  capa.type = "button";
+  capa.className = "capa";
+  capa.dataset.acao = "detalhes";
+  capa.dataset.indice = indice;
+  capa.setAttribute("aria-label", `Ver detalhes de ${livro.titulo}, de ${livro.autor || "Autor desconhecido"}`);
 
-  const autorLivro = document.createElement("p");
-  autorLivro.textContent = `Autor: ${livro.autor || "Autor desconhecido"}`;
+  const paletaCapas = ["#56366f", "#225b5c", "#8a3d48", "#8a642c", "#344d78", "#45613f"];
+  capa.style.backgroundColor = paletaCapas[indice % paletaCapas.length];
 
-  const statusLivro = document.createElement("p");
-  statusLivro.textContent = `Status: ${nomeDoStatus(livro.status)}`;
+  const autorCapa = document.createElement("span");
+  autorCapa.className = "autor-capa";
+  autorCapa.textContent = livro.autor || "Autor desconhecido";
+
+  const tituloCapa = document.createElement("span");
+  tituloCapa.className = "titulo-capa";
+  tituloCapa.textContent = livro.titulo;
+  capa.append(autorCapa, tituloCapa);
+
+  if (livro.favorito) {
+    const coracao = document.createElement("span");
+    coracao.className = "coracao-capa";
+    coracao.textContent = "♥";
+    capa.append(coracao);
+  }
+
+  const informacoes = document.createElement("div");
+  informacoes.className = "info-livro";
+  const statusLivro = document.createElement("span");
+  statusLivro.className = "status-livro";
+  statusLivro.textContent = nomeDoStatus(livro.status);
+  const notaLivro = document.createElement("span");
+  notaLivro.className = "nota-livro";
+  notaLivro.textContent = livro.nota ? `${"★".repeat(livro.nota)}${"☆".repeat(5 - livro.nota)}` : "Sem nota";
+  informacoes.append(statusLivro, notaLivro);
 
   const acoes = document.createElement("div");
   acoes.className = "acoes-livro";
-
   const botaoEditar = document.createElement("button");
   botaoEditar.type = "button";
   botaoEditar.textContent = "Editar";
   botaoEditar.dataset.acao = "editar";
   botaoEditar.dataset.indice = indice;
-
   const botaoRemover = document.createElement("button");
   botaoRemover.type = "button";
   botaoRemover.textContent = "Remover";
   botaoRemover.dataset.acao = "remover";
   botaoRemover.dataset.indice = indice;
   botaoRemover.className = "botao-remover";
-
-  const botaoDetalhes = document.createElement("button");
-  botaoDetalhes.type = "button";
-  botaoDetalhes.textContent = "Detalhes";
-  botaoDetalhes.dataset.acao = "detalhes";
-  botaoDetalhes.dataset.indice = indice;
-
-  const avaliacao = document.createElement("p");
-  avaliacao.className = "avaliacao-livro";
-  avaliacao.textContent = livro.nota ? `Nota: ${"★".repeat(livro.nota)}${"☆".repeat(5 - livro.nota)}` : "Sem nota";
-
-  const favorito = document.createElement("p");
-  favorito.className = "favorito-livro";
-  favorito.textContent = livro.favorito ? "♥ Favorito" : "";
-
   acoes.append(botaoEditar, botaoRemover);
-  item.append(tituloLivro, autorLivro, statusLivro, acoes); // append coloca os três elementos dentro do cartão
-  return item; // retorna o cartão de livro
+
+  item.append(capa, informacoes, acoes);
+  return item;
 }
 
 //aqui a lista visível é limpa e cria novamente um cartão para cada objeto
+// divide os livros em fileiras de cinco e coloca uma prateleira sob cada fileira
 function desenharLista() {
   listaLivros.textContent = "";
 
-  for (const [indice, livro] of livros.entries()) {
-    const cartao = criarLivro(livro, indice);
-    listaLivros.append(cartao);
+  const largura = window.innerWidth;
+  const quantidadePorFileira = largura <= 480 ? 2 : largura <= 760 ? 3 : 5;
+
+  for (let inicio = 0; inicio < livros.length; inicio += quantidadePorFileira) {
+    const fileira = document.createElement("div");
+    fileira.className = "fileira";
+    fileira.style.setProperty("--livros-por-fileira", quantidadePorFileira);
+
+    const livrosDaFileira = livros.slice(inicio, inicio + quantidadePorFileira);
+    livrosDaFileira.forEach((livro, posicao) => {
+      fileira.append(criarLivro(livro, inicio + posicao));
+    });
+
+    const tabua = document.createElement("div");
+    tabua.className = "tabua";
+    tabua.setAttribute("aria-hidden", "true");
+    listaLivros.append(fileira, tabua);
   }
 
   atualizarLista();
@@ -113,12 +140,20 @@ function atualizarLista() { // aqui atualiza a lista conforme busca e filtro
 
   livros.forEach((livro) => { /// percorre os cartões de livro, um por um
     const textoLivro = livro.textContent.toLowerCase();
-    const statusCorresponde = filtroAtual === "todos" || livro.dataset.status === filtroAtual; //condição verifica se o livro passa pelo filtro
+    const statusCorresponde = filtroAtual === "todos" || (filtroAtual === "favoritos" ? livro.dataset.favorito === "true" : livro.dataset.status === filtroAtual); //condição verifica se o livro passa pelo filtro
     const buscaCorresponde = textoLivro.includes(termo); // verifica se  o livro tem o termo que foi digitado 
     const mostrar = statusCorresponde && buscaCorresponde;
 
     livro.hidden = !mostrar; // prop hidden esconde o livro quando mostrar é falso 
     if (mostrar) quantidadeVisivel += 1;
+  });
+
+  listaLivros.querySelectorAll(".fileira").forEach((fileira) => {
+    const temLivroVisivel = [...fileira.querySelectorAll(".livro")].some((livro) => !livro.hidden);
+    fileira.hidden = !temLivroVisivel;
+    if (fileira.nextElementSibling?.classList.contains("tabua")) {
+      fileira.nextElementSibling.hidden = !temLivroVisivel;
+    }
   });
 
   ///atualiza o contador e o aviso, e mostra o total cadastrado
@@ -140,12 +175,13 @@ formulario.addEventListener("submit", (evento) => {
 
   const novoLivro = { titulo: titulo, autor: autor, status: status, nota: 0, review: "", favorito: false };
   livros.push(novoLivro);
-  // listaLivros.append(criarLivro(titulo, autor, status));
+  salvarLivros();
+
   formulario.reset();
   mensagem.textContent = `“${titulo}” foi adicionado à estante.`; // msg de confirmação
   desenharLista(); // refaz a filtragem e atualiza o contador
   campoTitulo.focus(); //  coloca o cursor novamente no campo do título
-  salvarLivros();
+
 });
 // eventos de cliques nos botões de editar e remover 
 listaLivros.addEventListener("click", (evento) => {
@@ -252,3 +288,4 @@ botoesFiltro.forEach((botao) => {
 });
 
 desenharLista(); 
+window.addEventListener("resize", desenharLista);

@@ -63,24 +63,44 @@
 
       <h3 class="subtitulo">Livros cadastrados</h3>
       <ul class="livros" id="lista-livros">
-        <!-- <li class="livro" data-status="lido">
-          <h4>Nome do Livro</h4><p>Autor: Autor</p><p>Status: Lido</p>
-        </li>
-        <li class="livro" data-status="lido">
-          <h4>Nome do Livro</h4><p>Autor: Autor</p><p>Status: Lido</p>
-        </li>
-        <li class="livro" data-status="quero-ler">
-          <h4>Nome do Livro</h4><p>Autor: Autor</p><p>Status: Quero ler</p>
-        </li>
-        <li class="livro" data-status="lendo">
-          <h4>Nome do Livro</h4><p>Autor: Autor</p><p>Status: Lendo</p>
-        </li>
-        <li class="livro" data-status="quero-ler">
-          <h4>Nome do Livro</h4><p>Autor: Autor</p><p>Status: Quero ler</p>
-        </li>
-      </ul> -->
       <p id="vazio" class="texto-suave" hidden>Nenhum livro encontrado.</p>
     </section>
 </main>
+<dialog id="dialog-detalhes" aria-labelledby="titulo-dialog">
+    <form id="form-detalhes" class="form-detalhes">
+      <h2 id="titulo-dialog">Detalhes do livro</h2>
+      <p id="nome-livro-detalhes" class="texto-suave"></p>
+
+      <label for="detalhe-status">Status</label>
+      <select id="detalhe-status">
+        <option value="quero-ler">Quero ler</option>
+        <option value="lendo">Lendo</option>
+        <option value="lido">Lido</option>
+      </select>
+
+      <label for="detalhe-nota">Nota</label>
+      <select id="detalhe-nota">
+        <option value="0">Sem nota</option>
+        <option value="1">★☆☆☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="4">★★★★☆</option>
+        <option value="5">★★★★★</option>
+      </select>
+
+      <label for="detalhe-review">Review</label>
+      <textarea id="detalhe-review" rows="4" placeholder="O que você achou do livro?"></textarea>
+
+      <label class="favorito-controle">
+        <input id="detalhe-favorito" type="checkbox">
+        Marcar como favorito
+      </label>
+
+      <div class="acoes-dialog">
+        <button type="submit">Salvar detalhes</button>
+        <button id="fechar-detalhes" type="button" class="botao-secundario">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

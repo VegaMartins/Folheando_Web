@@ -147,6 +147,11 @@ dialog::backdrop { background: rgb(0 0 0 / 68%); backdrop-filter: blur(3px); }
   .formulario { grid-template-columns: 1fr; }
   .estante_cabecalho { align-items: flex-start; }
   .fileira { gap: 10px; }
+  .livros {
+  list-style: none;
+  margin: 0;
+  padding: 0;          /* remove o recuo padrão do <ul> */
+}
 }
 
 .cabecalho_conteudo {
@@ -161,7 +166,7 @@ dialog::backdrop { background: rgb(0 0 0 / 68%); backdrop-filter: blur(3px); }
 
 @media (max-width: 680px) {
   .cabecalho_conteudo {
-    align-items: stretch;
+    align-items: center;
     flex-direction: column;
     gap: 12px;
   }

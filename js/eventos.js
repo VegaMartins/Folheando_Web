@@ -70,6 +70,7 @@ listaLivros.addEventListener("click", (evento) => {
     }
 
     livros[indice] = {
+      ...livro,
       titulo: titulo.trim(),
       autor: autor.trim() || "Autor desconhecido",
       status: status.trim()

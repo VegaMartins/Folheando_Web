@@ -8,7 +8,7 @@ Projeto inspirado no meu app **Folheando**, que fiz em Flutter, refeito para a w
 
 ## Print da Interface
 
- (img/estante.png)
+![Estante no computador](img/estante.png)
 
 ## Funcionalidades
 

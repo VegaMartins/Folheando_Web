@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Folheando Web V1</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="script.js" defer></script>
+  <!-- <script src="script.js" defer></script> -->
 </head>
+
 <body>
   <header class="cabecalho">
     <div class="cabecalho_conteudo">
@@ -17,13 +21,13 @@
         <h1>folheando</h1>
         <p>Minha estante de livros</p>
       </div>
-      <div class="busca">  
+      <div class="busca">
         <!-- <label for="busca">Buscar na estante</label> -->
         <input id="busca" type="search" placeholder="Título ou autor">
       </div>
     </div>
   </header>
-  
+
   <main class="conteudo">
     <section class="painel">
       <h2>Adicione um livro</h2>
@@ -66,10 +70,10 @@
 
       <h3 class="subtitulo">Livros cadastrados</h3>
       <ul class="livros" id="lista-livros">
-      <p id="vazio" class="texto-suave" hidden>Nenhum livro encontrado.</p>
+        <p id="vazio" class="texto-suave" hidden>Nenhum livro encontrado.</p>
     </section>
-</main>
-<dialog id="dialog-detalhes" aria-labelledby="titulo-dialog">
+  </main>
+  <dialog id="dialog-detalhes" aria-labelledby="titulo-dialog">
     <form id="form-detalhes" class="form-detalhes">
       <h2 id="titulo-dialog">Detalhes do livro</h2>
       <p id="nome-livro-detalhes" class="texto-suave"></p>
@@ -105,5 +109,10 @@
       </div>
     </form>
   </dialog>
+
+  <script src="js/elementos.js"></script>
+  <script src="js/dados_livros.js"></script>
+  <script src="js/estante_filtros.js"></script>
+  <script src="js/eventos.js"></script>
 </body>
 </html>

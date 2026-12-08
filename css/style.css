@@ -9,6 +9,7 @@
   --lilas: #c4b5fd;
   --ambar: #f5b84b;
   color-scheme: dark;
+    font-family: "DM Sans", system-ui, sans-serif;
   color: var(--texto);
   background: var(--fundo);
 }
@@ -35,7 +36,7 @@ button { cursor: pointer; }
   padding: 18px 0;
 }
 .logo h1 { margin: 0; color: var(--lilas); font: 700 34px/1.1 Fraunces, Georgia, serif; }
-.logo p { margin: 4px 0 0; color: var(--suave); }
+.logo p { margin: 4px 0 0; color: var(--suave); font: Fraunces, Georgia, serif; }
 .busca { width: min(100%, 320px); }
 .busca label, .campo label { display: block; margin-bottom: 6px; color: var(--suave); font-size: .88rem; }
 input, select, textarea {
